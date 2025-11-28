@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>The Cozy Corner Café</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    
+    <style>@view-transition { navigation: auto; }</style>
+    
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="cc-header fixed top-0 left-0 w-full z-30 bg-[rgba(245,245,220,0.8)]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between py-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-full flex items-center justify-center" id="logo-circle">
+                            <svg aria-hidden="true" viewbox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1" /> <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" /> <path d="M6 1v3M10 1v3M14 1v3" stroke-linecap="round" /></svg>
+                        </div>
+                        <div class="flex flex-col leading-tight">
+                            <span id="site-name" class="text-sm tracking-[0.2em] uppercase text-[color:var(--text-dark)]">The Cozy Corner</span> 
+                            <span id="site-name-2" class="text-base font-semibold text-[color:var(--text-dark)]">Café</span>
+                        </div>
+                    </div>
+                    <nav class="hidden md:flex items-center gap-8" aria-label="Principal">
+                        <a href="#home" class="cc-nav-link text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Home</a> 
+                        <a href="#menu" class="cc-nav-link text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Menú</a> 
+                        <a href="#about" class="cc-nav-link text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Sobre Nosotros</a> 
+                        <a href="#gallery" class="cc-nav-link text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Galería</a> 
+                        <a href="#events" class="cc-nav-link text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Eventos</a> 
+                        <a href="#contact" class="cc-nav-link text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Contacto</a>
+                    </nav>
+                    <div class="hidden md:flex items-center">
+                        <button id="order-now-btn" type="button" class="cc-btn px-4 py-2 rounded-full text-sm font-semibold text-white shadow-md focus-visible:outline-none"> Ordenar Ahora </button>
+                    </div>
+                    <button id="mobile-menu-toggle" class="md:hidden inline-flex items-center justify-center p-2 rounded-full focus-visible:outline-none" type="button" aria-label="Abrir menú de navegación" aria-expanded="false"> 
+                        <span class="sr-only">Abrir menú</span>
+                        <svg id="mobile-menu-icon-open" class="h-6 w-6 text-[color:var(--text-dark)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg id="mobile-menu-icon-close" class="h-6 w-6 text-[color:var(--text-dark)] hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="md:hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 hidden">
+                <nav class="flex flex-col gap-2" aria-label="Menú móvil">
+                    <a href="#home" class="cc-nav-link block py-1 text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Home</a> 
+                    <a href="#menu" class="cc-nav-link block py-1 text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Menú</a> 
+                    <a href="#about" class="cc-nav-link block py-1 text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Sobre Nosotros</a> 
+                    <a href="#gallery" class="cc-nav-link block py-1 text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Galería</a> 
+                    <a href="#events" class="cc-nav-link block py-1 text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Eventos</a> 
+                    <a href="#contact" class="cc-nav-link block py-1 text-sm font-medium text-[color:var(--text-dark)] hover:text-[color:var(--highlight-color)]">Contacto</a> 
+                    <button id="order-now-btn-mobile" type="button" class="mt-2 cc-btn w-full px-4 py-2 rounded-full text-sm font-semibold text-white shadow-md focus-visible:outline-none"> Ordenar Ahora </button>
+                </nav>
+            </div>
+        </header>
+        <main id="home" class="pt-20 md:pt-24">
+            <section class="cc-hero relative w-full" aria-labelledby="hero-title">
+              <div class="cc-hero-bg" id="hero-bg" style="background-image: url('cafe3.jpg');"></div>
+    
+    <div class="cc-hero-overlay"></div>
+                <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 flex flex-col md:flex-row items-center gap-10">
+                    <div class="w-full md:w-3/5 text-left text-white">
+                        <p class="uppercase tracking-[0.25em] text-xs mb-3 opacity-80">The Cozy Corner Café</p>
+                        <h1 id="hero-title" class="font-serif mb-4 leading-tight">Tu Rincón Favorito para Empezar el Día</h1>
+                        <p id="hero-subtitle" class="max-w-xl text-sm sm:text-base md:text-lg opacity-90 mb-7">Café de Especialidad, Ambiente Acogedor y Momentos Memorables.</p>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="#menu" id="btn-view-menu" class="cc-btn inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white shadow-md focus-visible:outline-none"> Ver Menú </a> 
+                            <a href="#contact" id="btn-visit-us" class="cc-btn inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold border border-white/70 text-white bg-white/10 backdrop-blur-sm focus-visible:outline-none"> Visítanos </a>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-2/5">
+                        <div class="bg-[rgba(245,245,220,0.12)] border border-white/20 rounded-2xl p-4 sm:p-5 shadow-xl backdrop-blur-md">
+                            <h2 class="text-sm font-medium uppercase tracking-[0.22em] mb-3 text-white/80">Hoy en The Cozy Corner</h2>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-16 h-16 rounded-2xl bg-[rgba(210,180,140,0.9)] flex items-center justify-center">
+                                    <svg viewbox="0 0 64 64" class="w-12 h-12"><ellipse cx="32" cy="48" rx="18" ry="6" fill="#8B4513" opacity="0.3" /> <path d="M18 32 Q18 24 24 24 L40 24 Q46 24 46 32 L46 42 Q46 48 40 48 L24 48 Q18 48 18 42 Z" fill="#D2B48C" stroke="#8B4513" stroke-width="2" /> <rect x="16" y="42" width="32" height="3" rx="1.5" fill="#8B4513" /> <path d="M24 24 Q24 20 28 18 Q32 16 36 18 Q40 20 40 24" fill="none" stroke="#8B4513" stroke-width="1.5" /> <path d="M26 16 Q26 12 28 10 Q30 8 32 8 Q34 8 36 10 Q38 12 38 16" fill="none" stroke="#A0522D" stroke-width="1" opacity="0.6" /> <path d="M28 10 Q30 6 32 6 Q34 6 36 10" fill="none" stroke="#A0522D" stroke-width="0.8" opacity="0.4" /></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs uppercase tracking-[0.18em] text-white/70 mb-1">Recomendación del Barista</p>
+                                    <p class="text-sm font-semibold">Latte de Avellana Tostada</p>
+                                    <p class="text-[11px] text-white/80">Espresso suave, leche cremosa y sirope artesanal.</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 text-xs text-white/90">
+                                <div class="rounded-xl bg-black/20 px-3 py-2">
+                                    <p class="uppercase tracking-[0.18em] mb-1 text-[10px]">Ambiente</p>
+                                    <p class="font-medium">Luz cálida & jazz suave</p>
+                                </div>
+                                <div class="rounded-xl bg-black/20 px-3 py-2">
+                                    <p class="uppercase tracking-[0.18em] mb-1 text-[10px]">Wifi</p>
+                                    <p class="font-medium">Rápido y gratuito</p>
+                                </div>
+                                <div class="rounded-xl bg-black/20 px-3 py-2 col-span-2">
+                                    <p class="uppercase tracking-[0.18em] mb-1 text-[10px]">Tip del día</p>
+                                    <p class="font-medium">Pregunta por nuestros granos de origen único para llevar a casa.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="menu" class="w-full py-12 sm:py-14 lg:py-16">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <header class="mb-8 text-center">
+                        <h2 id="menu-title" class="font-serif text-[color:var(--text-dark)] mb-2">Explora Nuestro Delicioso Menú</h2>
+                        <p class="text-sm sm:text-base text-[color:var(--text-dark)]/80 max-w-xl mx-auto">Desde espresso intenso hasta pasteles recién horneados, todo está pensado para acompañar tus mejores momentos.</p>
+                    </header>
+                    <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist" aria-label="Categorías de menú">
+                        <button class="cc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border" data-category="cafe" role="tab" aria-selected="true"> Café </button> 
+                        <button class="cc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border" data-category="tes" role="tab" aria-selected="false"> Tés </button> 
+                        <button class="cc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border" data-category="dulces" role="tab" aria-selected="false"> Dulces </button> 
+                        <button class="cc-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border" data-category="salado" role="tab" aria-selected="false"> Salado </button>
+                    </div>
+                    <div id="menu-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+                </div>
+            </section>
+            <section id="about" class="w-full py-12 sm:py-14 lg:py-16 cc-section-alt">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-10">
+                    <div class="w-full lg:w-1/2">
+                        <h2 id="about-title" class="font-serif text-[color:var(--text-dark)] mb-4">Nuestra Historia</h2>
+                        <p class="text-sm sm:text-base text-[color:var(--text-dark)]/85 mb-3">The Cozy Corner Café nace del sueño de crear un rincón donde el tiempo se sienta un poco más lento. Un espacio donde el aroma del café recién molido te reciba, y cada detalle esté pensado para que te sientas como en casa.</p>
+                        <p class="text-sm sm:text-base text-[color:var(--text-dark)]/85 mb-3">Trabajamos con caficultores que respetan el origen del grano, apostando por variedades de especialidad y tostado cuidadoso. Creemos en el poder de las pequeñas pausas: un sorbo, una conversación, una página más del libro que estás leyendo.</p>
+                        <p class="text-sm sm:text-base text-[color:var(--text-dark)]/85">Ya sea que vengas a trabajar, a soñar proyectos o simplemente a desconectar, aquí siempre tendrás una mesa esperándote.</p>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-[#8B4513] via-[#A0522D] to-[#D2B48C] p-1">
+                            <div class="relative rounded-3xl bg-[color:var(--background-light)]/85 p-5 flex flex-col sm:flex-row gap-4 items-center">
+                                <div class="flex-1">
+                                    <h3 class="font-serif text-[color:var(--text-dark)] text-lg mb-1">Un equipo que ama el café</h3>
+                                    <p class="text-xs sm:text-sm text-[color:var(--text-dark)]/85 mb-2">Baristas apasionados, tostadores curiosos y anfitriones que recuerdan tu pedido favorito.</p>
+                                    <p class="text-xs sm:text-sm text-[color:var(--text-dark)]/80">Cada taza es una invitación a quedarte un rato más.</p>
+                                </div>
+                                <div class="flex flex-col gap-2 items-center">
+                                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#D2B48C] to-[#8B4513] flex items-center justify-center p-2">
+                                        <svg viewbox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="35" r="15" fill="#6B4423" /> <path d="M50 50 Q30 50 25 70 L25 85 Q25 90 30 90 L70 90 Q75 90 75 85 L75 70 Q70 50 50 50 Z" fill="#8B4513" /> <circle cx="42" cy="32" r="2" fill="#FFF" /> <circle cx="58" cy="32" r="2" fill="#FFF" /> <path d="M45 40 Q50 42 55 40" stroke="#4A2511" stroke-width="1.5" fill="none" /> <rect x="20" y="55" width="8" height="25" rx="4" fill="#A0522D" /> <rect x="72" y="55" width="8" height="25" rx="4" fill="#A0522D" /></svg>
+                                    </div>
+                                    <span class="text-[11px] uppercase tracking-[0.15em] text-[color:var(--text-dark)]/80"> Desde 2024 </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="gallery" class="w-full py-12 sm:py-14 lg:py-16">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <header class="mb-8 text-center">
+                        <h2 id="gallery-title" class="font-serif text-[color:var(--text-dark)] mb-2">Nuestros Momentos</h2>
+                        <p class="text-sm sm:text-base text-[color:var(--text-dark)]/80 max-w-xl mx-auto">Un vistazo a las pequeñas escenas que llenan de vida cada rincón: tazas humeantes, vitrinas dulces y sonrisas compartidas.</p>
+                    </header>
+                    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        <div class="cc-gallery-item">
+                            <div class="flex items-center gap-3">
+                                <svg viewbox="0 0 80 80" class="w-16 h-16"><circle cx="40" cy="40" r="35" fill="#D2B48C" opacity="0.3" /> <path d="M25 40 Q25 30 32 30 L48 30 Q55 30 55 40 L55 52 Q55 60 48 60 L32 60 Q25 60 25 52 Z" fill="#8B4513" /> <ellipse cx="40" cy="45" rx="10" ry="8" fill="#6B4423" /> <path d="M30 25 Q35 20 40 20 Q45 20 50 25" stroke="#A0522D" stroke-width="2" fill="none" /></svg>
+                                <div>
+                                    <p class="text-sm font-semibold">Mañanas de espresso</p>
+                                    <p class="text-xs text-white/85">El ritual perfecto para empezar el día.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cc-gallery-item">
+                            <div class="flex items-center gap-3">
+                                <svg viewbox="0 0 80 80" class="w-16 h-16"><circle cx="40" cy="40" r="35" fill="#FFE4B5" opacity="0.4" /> <path d="M30 50 Q30 35 40 30 Q50 35 50 50 L50 55 Q50 60 45 60 L35 60 Q30 60 30 55 Z" fill="#DEB887" /> <ellipse cx="40" cy="42" rx="8" ry="5" fill="#CD853F" /> <path d="M35 30 L37 25 L40 28 L43 25 L45 30" fill="#F4A460" /></svg>
+                                <div>
+                                    <p class="text-sm font-semibold">Vitrina dulce</p>
+                                    <p class="text-xs text-white/85">Croissants, tartas y algo nuevo cada semana.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cc-gallery-item">
+                            <div class="flex items-center gap-3">
+                                <svg viewbox="0 0 80 80" class="w-16 h-16"><circle cx="40" cy="40" r="35" fill="#F5DEB3" opacity="0.3" /> <rect x="25" y="30" width="30" height="35" rx="2" fill="#D2B48C" /> <rect x="28" y="33" width="24" height="20" fill="#FFF8DC" /> <line x1="30" y1="38" x2="50" y2="38" stroke="#8B4513" stroke-width="1" /> <line x1="30" y1="42" x2="50" y2="42" stroke="#8B4513" stroke-width="1" /> <line x1="30" y1="46" x2="45" y2="46" stroke="#8B4513" stroke-width="1" /></svg>
+                                <div>
+                                    <p class="text-sm font-semibold">Rincón de lectura</p>
+                                    <p class="text-xs text-white/85">Luz cálida y enchufes a mano para tu portátil.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cc-gallery-item">
+                            <div class="flex items-center gap-3">
+                                <svg viewbox="0 0 80 80" class="w-16 h-16"><circle cx="40" cy="40" r="35" fill="#98FB98" opacity="0.2" /> <path d="M30 45 Q30 38 35 38 L45 38 Q50 38 50 45 L50 52 Q50 56 45 56 L35 56 Q30 56 30 52 Z" fill="#6B8E23" /> <circle cx="40" cy="30" r="4" fill="#8FBC8F" /> <path d="M36 30 Q36 26 40 24 Q44 26 44 30" stroke="#556B2F" stroke-width="1.5" fill="none" /> <ellipse cx="40" cy="47" rx="6" ry="4" fill="#556B2F" opacity="0.6" /></svg>
+                                <div>
+                                    <p class="text-sm font-semibold">Tardes de té</p>
+                                    <p class="text-xs text-white/85">Infusiones florales y charlas sin prisa.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cc-gallery-item">
+                            <div class="flex items-center gap-3">
+                                <svg viewbox="0 0 80 80" class="w-16 h-16"><circle cx="40" cy="40" r="35" fill="#DEB887" opacity="0.3" /> <circle cx="30" cy="40" r="12" fill="#8B4513" /> <circle cx="50" cy="40" r="12" fill="#A0522D" /> <rect x="38" y="28" width="4" height="24" fill="#D2691E" /> <path d="M25 35 L35 35 M25 40 L35 40 M25 45 L35 45" stroke="#FFF8DC" stroke-width="1.5" /></svg>
+                                <div>
+                                    <p class="text-sm font-semibold">Mesas compartidas</p>
+                                    <p class="text-xs text-white/85">Donde nacen proyectos y amistades.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cc-gallery-item">
+                            <div class="flex items-center gap-3">
+                                <svg viewbox="0 0 80 80" class="w-16 h-16"><circle cx="40" cy="40" r="35" fill="#FFD700" opacity="0.2" /> <circle cx="40" cy="45" r="15" fill="#8B4513" /> <rect x="38" y="25" width="4" height="15" fill="#A0522D" /> <circle cx="40" cy="25" r="3" fill="#D2691E" /> <path d="M30 50 Q25 45 25 40 M50 50 Q55 45 55 40" stroke="#D2B48C" stroke-width="2" fill="none" /> <circle cx="40" cy="45" r="8" fill="#6B4423" /></svg>
+                                <div>
+                                    <p class="text-sm font-semibold">Noches de música</p>
+                                    <p class="text-xs text-white/85">Acústicos íntimos y buena compañía.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="events" class="w-full py-12 sm:py-14 lg:py-16 cc-section-alt">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <header class="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                        <div>
+                            <h2 id="events-title" class="font-serif text-[color:var(--text-dark)] mb-2">Agenda</h2>
+                            <p class="text-sm sm:text-base text-[color:var(--text-dark)]/80 max-w-xl">Talleres, música en vivo y encuentros para amantes del café y la creatividad.</p>
+                        </div>
+                        <button type="button" id="btn-all-events" class="cc-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border focus-visible:outline-none"> Ver Todos los Eventos </button>
+                    </header>
+                    <div class="grid gap-5 md:grid-cols-3">
+                        <article class="cc-card rounded-2xl bg-white/80 border border-[color:var(--accent-color)]/40 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B4513] to-[#6B8E23] flex items-center justify-center mb-3">
+                                    <svg viewbox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13" /> <circle cx="6" cy="18" r="3" /> <circle cx="18" cy="16" r="3" /></svg>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--highlight-color)] mb-1">Viernes · 19:30</p>
+                                <h3 class="text-sm font-semibold text-[color:var(--text-dark)] mb-1">Acústicos al Atardecer</h3>
+                                <p class="text-xs text-[color:var(--text-dark)]/80">Sesiones de música en vivo con artistas locales, acompañadas de nuestro menú de cafés especiales.</p>
+                            </div>
+                            <p class="mt-3 text-[11px] text-[color:var(--text-dark)]/70">Entrada libre · Recomendable reservar mesa</p>
+                        </article>
+                        <article class="cc-card rounded-2xl bg-white/80 border border-[color:var(--accent-color)]/40 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B4513] to-[#D2B48C] flex items-center justify-center mb-3">
+                                    <svg viewbox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1" /> <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" /> <path d="M12 12 Q10 14 8 12 Q10 10 12 12 Q14 10 16 12 Q14 14 12 12" fill="currentColor" /></svg>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--highlight-color)] mb-1">Sábado · 11:00</p>
+                                <h3 class="text-sm font-semibold text-[color:var(--text-dark)] mb-1">Taller de Latte Art</h3>
+                                <p class="text-xs text-[color:var(--text-dark)]/80">Aprende a crear corazones, tulipanes y rosettas con nuestros baristas. Ideal para principiantes curiosos.</p>
+                            </div>
+                            <p class="mt-3 text-[11px] text-[color:var(--text-dark)]/70">Plazas limitadas · Inscripción previa</p>
+                        </article>
+                        <article class="cc-card rounded-2xl bg-white/80 border border-[color:var(--accent-color)]/40 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#6B8E23] to-[#8B4513] flex items-center justify-center mb-3">
+                                    <svg viewbox="0 0 24 24" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /> <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /> <line x1="10" y1="8" x2="16" y2="8" /> <line x1="10" y1="12" x2="16" y2="12" /> <line x1="10" y1="16" x2="14" y2="16" /></svg>
+                                </div>
+                                <p class="text-[11px] uppercase tracking-[0.18em] text-[color:var(--highlight-color)] mb-1">Miércoles · 18:30</p>
+                                <h3 class="text-sm font-semibold text-[color:var(--text-dark)] mb-1">Club de Lectura & Café</h3>
+                                <p class="text-xs text-[color:var(--text-dark)]/80">Un encuentro mensual para compartir lecturas, ideas y un buen filtro de origen único.</p>
+                            </div>
+                            <p class="mt-3 text-[11px] text-[color:var(--text-dark)]/70">Consumo mínimo · Libro del mes anunciado en redes</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section id="contact" class="w-full py-12 sm:py-14 lg:py-16">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <header class="mb-8 text-center">
+                        <h2 id="contact-title" class="font-serif text-[color:var(--text-dark)] mb-2">Encuéntranos</h2>
+                        <p class="text-sm sm:text-base text-[color:var(--text-dark)]/80 max-w-xl mx-auto">Pasa a saludar, reserva una mesa o escríbenos para tus eventos privados.</p>
+                    </header>
+                    <div class="grid gap-8 lg:grid-cols-2">
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-sm font-semibold text-[color:var(--text-dark)] mb-1">Dirección</h3>
+                                <p class="text-sm text-[color:var(--text-dark)]/85">Calle Aroma 123, Barrio Cafetal<br>
+                                Ciudad del Café, 00000</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-sm text-[color:var(--text-dark)]/85">
+                                <div>
+                                    <h3 class="text-sm font-semibold mb-1">Horario</h3>
+                                    <p>Lun - Vie: 8:00 - 20:00<br>
+                                    Sáb - Dom: 9:00 - 21:00</p>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold mb-1">Contacto</h3>
+                                    <p>Tel: +34 000 000 000<br>
+                                    Email: hola@cozycornercafe.com</p>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl overflow-hidden border border-[color:var(--accent-color)]/50 h-56">
+                                <iframe title="Mapa de ubicación" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.8431518734587!2d144.96315791531585!3d-37.8162797797517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3ACafe!2sThe%20Cozy%20Corner%20Cafe!5e0!3m2!1ses!2ses!4v1700000000000" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> </iframe>
+                            </div>
+                        </div>
+                        <div>
+                            <form id="contact-form" class="bg-white/85 rounded-2xl shadow-xl border border-[color:var(--accent-color)]/50 p-5 space-y-4" aria-label="Formulario de contacto">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-[color:var(--text-dark)] mb-1">Nombre</label> 
+                                    <input id="name" name="name" type="text" autocomplete="off" class="w-full rounded-lg border border-[color:var(--accent-color)]/70 px-3 py-2 text-sm bg-[color:var(--background-light)]/60 focus-visible:outline-none" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-[color:var(--text-dark)] mb-1">Email</label> 
+                                    <input id="email" name="email" type="email" autocomplete="off" class="w-full rounded-lg border border-[color:var(--accent-color)]/70 px-3 py-2 text-sm bg-[color:var(--background-light)]/60 focus-visible:outline-none" required>
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-sm font-medium text-[color:var(--text-dark)] mb-1">Mensaje</label> 
+                                    <textarea id="message" name="message" rows="4" class="w-full rounded-lg border border-[color:var(--accent-color)]/70 px-3 py-2 text-sm bg-[color:var(--background-light)]/60 focus-visible:outline-none" required></textarea>
+                                </div>
+                                 <button 
+                                      type="submit"
+                                     class="w-full cc-btn px-4 py-2 rounded-full text-sm font-semibold text-white bg-amber-700 hover:bg-amber-800 shadow-md">
+                                       Enviar Mensaje
+                                  </button>
+                              
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="w-full border-t border-[color:var(--accent-color)]/40 bg-[rgba(139,69,19,0.98)] text-[color:var(--text-light)]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-col gap-1 text-center sm:text-left">
+                    <p id="footer-text" class="text-xs sm:text-sm">The Cozy Corner Café - Tu Oasis Diario</p>
+                    <p class="text-[11px] text-white/75">© <span id="footer-year"></span> Todos los derechos reservados.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="#" class="cc-social-icon text-white/90" aria-label="Instagram"> <span>IG</span> </a> 
+                    <a href="#" class="cc-social-icon text-white/90" aria-label="Facebook"> <span>Fb</span> </a> 
+                    <a href="#" class="cc-social-icon text-white/90" aria-label="TikTok"> <span>Tk</span></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
